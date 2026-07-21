@@ -1,0 +1,28 @@
+apiversion: app/v1
+
+kind:replica set
+
+metadata:
+  name: rs-hw
+  labels:
+    environment: test
+
+spec:
+  replicas: 3
+  selectors:
+    matchLabels:
+      environment: test
+
+template:
+
+  metadata:
+    name: pod-hw
+    labels:
+      environment: test
+
+  spec:
+    containers:
+     - name: podtest
+       image: hello-world:nanoserver-ltsc2025
+       ports:
+         - containerPort: 5000

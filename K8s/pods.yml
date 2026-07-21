@@ -1,0 +1,15 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: podhw
+  labels:
+    environment: test
+
+spec:
+  containers:
+     - name: podtest
+       image: hello-world:nanoserver-ltsc2025
+       ports:
+         - containerPort: 5000
