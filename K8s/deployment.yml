@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: calcapp-deployment
+  labels:
+    app: calculator-app
+
+spec:
+  replicas: 3
+
+  strategy:
+    type: RollingUpdate
+
+  selector:
+    matchLabels:
+      app: calculator-app
+
+  template:
+    metadata:
+      labels:
+        app: calculator-app
+
+    spec:
+      containers:
+      - name: calculator-app
+        image: simplebyte/simplybyte-calculator
+        ports:
+        - containerPort: 5000

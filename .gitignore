@@ -1,0 +1,75 @@
+# ==========================================
+# Terraform Gitignore
+# ==========================================
+
+# This blocks .terraform folders at any depth in your repo
+**/.terraform/**
+
+# Local micro-version training data, log files, and overrides
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.exe
+
+# Crash logs from the packer plugin
+packer-crash.log
+
+# Variables files (May contain sensitive data/secrets)
+*.tfvars
+*.tfvars.json
+
+# Local environment variable files
+.env
+.env.*
+
+# Ignore override files as they may contain local changes
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# Ignore the local Terraform directory (contains binaries and plugins)
+.terraform/
+
+# Ignore Terragrunt cache and logs (if using Terragrunt)
+.terragrunt-cache/
+terragrunt-debug.tfvars
+
+# ==========================================
+# Kubernetes Manifests Gitignore
+# ==========================================
+
+# Ignore local configuration and context files
+.kube/
+config
+kubeconfig
+*.kubeconfig
+
+# Ignore sensitive secrets files 
+# (Never commit raw unencrypted secrets)
+*secret*.yaml
+*secret*.yml
+secrets/
+
+# Ignore Helm charts local dependencies and build artifacts
+charts/
+chart/
+*.tgz
+helm-charts/
+
+# Ignore local Kustomize build outputs
+.kustomize/
+kustomization.bak
+
+# ==========================================
+# General OS & IDE Cleanup
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
